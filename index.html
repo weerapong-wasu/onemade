@@ -2,7 +2,7 @@
 <!--
   ═══════════════════════════════════════════════════════════════
   OneMade — One app made a day. Free for everyone.
-  https://onemade.app/
+  https://onemade.app/  ·  v1.1 (Fabulous Refurbish)
   © Forma Corporation. All rights reserved.
   License: Free to use, not free to copy.
   This code is proprietary. Do not rebrand, redistribute, or resell.
@@ -27,8 +27,13 @@
 <meta property="og:title" content="OneMade — One app made a day. Free for everyone.">
 <meta property="og:description" content="A growing collection of free web apps — one made a day. No install, no signup, no paywall. By Forma Corporation.">
 <meta property="og:url" content="https://onemade.app/">
+<meta property="og:image" content="https://onemade.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OneMade — One app made a day. Free for everyone.">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://onemade.app/og-image.png">
 <meta name="twitter:title" content="OneMade — One app made a day. Free for everyone.">
 <meta name="twitter:description" content="Free web apps, one made a day. No install, no signup, no paywall.">
 
@@ -135,11 +140,21 @@ section{padding:5.5rem 0}
   background-size:200% 100%;
   transform-origin:left center;
 }
-.thread--hero{
-  margin:2.2rem 0 2rem;
-  animation:drawThread 1.6s var(--ease) .9s both;
+@media (prefers-reduced-motion:no-preference){
+  .thread{animation:shimmer 9s linear infinite}
+  .thread--hero{animation:drawThread 1.6s var(--ease) .9s both,shimmer 9s linear 2.6s infinite}
 }
+@keyframes shimmer{to{background-position:-200% 0}}
+.thread--hero{margin:2.2rem 0 2rem}
 @keyframes drawThread{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* ═══ Scroll reveals (JS-gated: no JS = always visible) ═══ */
+@media (prefers-reduced-motion:no-preference){
+  .js .reveal{opacity:0;transform:translateY(26px);
+    transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .js .reveal.in{opacity:1;transform:none}
+  .js .reveal:nth-child(2){transition-delay:.08s}
+}
 
 /* ═══ Hero ═══ */
 .hero{
@@ -156,7 +171,7 @@ section{padding:5.5rem 0}
   will-change:transform;
   font-size:clamp(6rem,14vw,11rem);line-height:1;
 }
-.hero-inner{position:relative;z-index:1;width:100%}
+.hero-inner{position:relative;z-index:1;width:100%;perspective:950px}
 .hero h1{
   font-family:var(--serif);
   font-weight:500;
@@ -164,6 +179,8 @@ section{padding:5.5rem 0}
   line-height:1.08;
   letter-spacing:-.015em;
   max-width:22ch;
+  transform-style:preserve-3d;
+  will-change:transform;
 }
 .hero h1 .w{
   display:inline-block;
@@ -236,6 +253,17 @@ section{padding:5.5rem 0}
   background:var(--card-accent,var(--line));
   transform:scaleX(0);transform-origin:left;
   transition:transform .5s var(--ease);
+  z-index:1;
+}
+.card::after{ /* cursor-following glow (pointer devices) */
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  pointer-events:none;opacity:0;
+  background:radial-gradient(420px circle at var(--gx,50%) var(--gy,20%),
+    rgba(245,200,76,.09),transparent 62%);
+  transition:opacity .35s var(--ease);
+}
+@media (hover:hover) and (pointer:fine){
+  .card:hover::after{opacity:1}
 }
 .card.is-live::before,.card:hover::before,.card:focus-within::before{transform:scaleX(1)}
 .card:hover{transform:translateY(-5px);border-color:#333B47;box-shadow:0 14px 40px rgba(0,0,0,.35)}
@@ -371,13 +399,13 @@ footer{border-top:1px solid var(--line);padding:3.2rem 0 2.6rem;font-size:.92rem
 <!-- ═══ THE LEDGER ═══ -->
 <section id="apps" aria-labelledby="apps-h">
   <div class="wrap">
-    <div class="ledger-head">
+    <div class="ledger-head reveal">
       <h2 id="apps-h">The collection</h2>
       <span class="eyebrow">One entry per day</span>
     </div>
     <div class="cards">
 
-      <article class="card is-live" style="--card-accent:linear-gradient(90deg,#1B2A4A,#F5C84C)">
+      <article class="card reveal is-live" style="--card-accent:linear-gradient(90deg,#1B2A4A,#F5C84C)">
         <p class="card-day">DAY 01 <span class="badge badge-live">LIVE</span></p>
         <h3>SIANG <span class="thai">· เสียง</span></h3>
         <p class="tag">Learn to read Thai — by ear first</p>
@@ -390,7 +418,7 @@ footer{border-top:1px solid var(--line);padding:3.2rem 0 2.6rem;font-size:.92rem
         </div>
       </article>
 
-      <article class="card card--soon" aria-label="Day 2 app — in the making">
+      <article class="card reveal card--soon" aria-label="Day 2 app — in the making">
         <p class="card-day">DAY 02 <span class="badge badge-soon">IN THE MAKING</span></p>
         <h3><span class="pulse" aria-hidden="true"></span>Tomorrow's app</h3>
         <p class="tag">Being made right now</p>
@@ -408,30 +436,30 @@ footer{border-top:1px solid var(--line);padding:3.2rem 0 2.6rem;font-size:.92rem
 <!-- ═══ MANIFESTO ═══ -->
 <section id="manifesto" class="manifesto" aria-labelledby="man-h">
   <div class="wrap">
-    <p class="eyebrow">The manifesto</p>
-    <h2 id="man-h">Anyone can use it. That's the whole point.</h2>
-    <p class="lede">
+    <p class="eyebrow reveal">The manifesto</p>
+    <h2 id="man-h" class="reveal">Anyone can use it. That's the whole point.</h2>
+    <p class="lede reveal">
       Good tools shouldn't require an account, a credit card, or a manual.
       OneMade is a daily practice: build one small thing well, give it away,
       repeat. <span lang="th">ใครๆ ก็ใช้ได้</span> — inspired by the idea that
       opened the skies: <em>now everyone can fly</em>.
     </p>
     <div class="principles">
-      <div class="principle">
+      <div class="principle reveal">
         <span class="p-num">PRINCIPLE 1</span>
         <h3>One a day</h3>
         <p>A small, finished, useful app — shipped in a single day.
         Constraint is the craft: no bloat survives a one-day build.</p>
         <span class="th" lang="th">เล็ก · เสร็จ · มีประโยชน์ — วันละหนึ่ง</span>
       </div>
-      <div class="principle">
+      <div class="principle reveal">
         <span class="p-num">PRINCIPLE 2</span>
         <h3>Free for everyone</h3>
         <p>No install, no signup, no paywall, no data collection.
         Accessible by design — keyboard, screen reader, any device, any age.</p>
         <span class="th" lang="th">ฟรีจริง · เข้าถึงได้ทุกคน ทุกชนชั้น</span>
       </div>
-      <div class="principle">
+      <div class="principle reveal">
         <span class="p-num">PRINCIPLE 3</span>
         <h3>Built to last</h3>
         <p>Single-file, dependency-free, evergreen. Every app should work
@@ -445,7 +473,7 @@ footer{border-top:1px solid var(--line);padding:3.2rem 0 2.6rem;font-size:.92rem
 <!-- ═══ UPDATES ═══ -->
 <section id="updates" class="updates" aria-labelledby="upd-h">
   <div class="wrap">
-    <h2 id="upd-h">Get tomorrow's app</h2>
+    <h2 id="upd-h" class="reveal">Get tomorrow's app</h2>
     <p>One short email when a new app ships. No newsletter machine,
     no tracking — just a note from the maker.</p>
     <a class="btn btn-primary" href="mailto:weerapong.wasu@gmail.com?subject=OneMade%20updates%20—%20count%20me%20in&body=Hi%2C%20please%20let%20me%20know%20when%20a%20new%20OneMade%20app%20ships.">
@@ -490,16 +518,36 @@ footer{border-top:1px solid var(--line);padding:3.2rem 0 2.6rem;font-size:.92rem
 </footer>
 
 <script>
-/* Pointer-only dynamics: parallax glyphs · magnetic CTA · cursor spotlight
-   GPU-only transforms, rAF-throttled. Auto-off on touch / reduced motion. */
+/* v1.1 dynamics — GPU-only, rAF-throttled. Auto-off on touch / reduced motion.
+   Keyboard & screen reader experience unchanged. */
 (function(){
   "use strict";
-  var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  var root = document.documentElement;
+  root.classList.add("js");
   var noMotion = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+  /* Scroll reveals (all devices; instant when reduced motion / no IO) */
+  var reveals = [].slice.call(document.querySelectorAll(".reveal"));
+  if(noMotion || !("IntersectionObserver" in window)){
+    reveals.forEach(function(el){el.classList.add("in");});
+  }else{
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}
+      });
+    },{threshold:.15,rootMargin:"0px 0px -8% 0px"});
+    reveals.forEach(function(el){io.observe(el);});
+  }
+
+  /* Pointer-only layer */
+  var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
   if(!fine || noMotion) return;
 
   var glyphs = [].slice.call(document.querySelectorAll(".glyph"));
   var cta = document.getElementById("cta");
+  var h1 = document.querySelector(".hero h1");
+  var hero = document.querySelector(".hero");
+  var cards = [].slice.call(document.querySelectorAll(".card"));
   var spot = document.getElementById("spot");
   spot.classList.add("on");
 
@@ -510,20 +558,40 @@ footer{border-top:1px solid var(--line);padding:3.2rem 0 2.6rem;font-size:.92rem
     var cx = mx/window.innerWidth - .5;
     var cy = my/window.innerHeight - .5;
 
-    // parallax — 3 depths
+    /* parallax — 3 depths */
     for(var i=0;i<glyphs.length;i++){
       var d = +glyphs[i].getAttribute("data-depth");
       glyphs[i].style.transform =
         "translate3d("+(cx*-14*d)+"px,"+(cy*-10*d)+"px,0)";
     }
-    // cursor spotlight
+
+    /* hero 3D tilt — max 6°, only while cursor is in hero */
+    var hr = hero.getBoundingClientRect();
+    if(my >= hr.top && my <= hr.bottom){
+      var hx = (mx - hr.left)/hr.width - .5;
+      var hy = (my - hr.top)/hr.height - .5;
+      h1.style.transform = "rotateX("+(hy*-6)+"deg) rotateY("+(hx*6)+"deg)";
+    }else{
+      h1.style.transform = "";
+    }
+
+    /* cursor spotlight */
     spot.style.background =
       "radial-gradient(560px circle at "+mx+"px "+my+"px, rgba(245,200,76,.055), transparent 65%)";
 
-    // magnetic CTA (<170px pull)
+    /* card glow position */
+    for(var j=0;j<cards.length;j++){
+      var r = cards[j].getBoundingClientRect();
+      if(mx>=r.left-60 && mx<=r.right+60 && my>=r.top-60 && my<=r.bottom+60){
+        cards[j].style.setProperty("--gx", ((mx-r.left)/r.width*100)+"%");
+        cards[j].style.setProperty("--gy", ((my-r.top)/r.height*100)+"%");
+      }
+    }
+
+    /* magnetic CTA (<170px pull) */
     if(cta){
-      var r = cta.getBoundingClientRect();
-      var bx = r.left+r.width/2, by = r.top+r.height/2;
+      var b = cta.getBoundingClientRect();
+      var bx = b.left+b.width/2, by = b.top+b.height/2;
       var dx = mx-bx, dy = my-by;
       var dist = Math.hypot(dx,dy);
       if(dist < 170){
@@ -534,10 +602,14 @@ footer{border-top:1px solid var(--line);padding:3.2rem 0 2.6rem;font-size:.92rem
       }
     }
   }
+  function requestTick(){
+    if(!ticking){ticking=true;requestAnimationFrame(frame);}
+  }
   window.addEventListener("mousemove",function(e){
     mx=e.clientX; my=e.clientY;
-    if(!ticking){ticking=true;requestAnimationFrame(frame);}
+    requestTick();
   },{passive:true});
+  window.addEventListener("scroll",requestTick,{passive:true});
 })();
 </script>
 </body>
