@@ -13,8 +13,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OneMade — One app made a day. Free for everyone.</title>
-<meta name="description" content="OneMade is a growing collection of free web apps — one made a day. No install, no signup, no paywall. Built by Forma Corporation so everyone, everywhere, can use them.">
+<title>OneMade — Free Thai Learning Apps &amp; Tools. One App Made a Day.</title>
+<meta name="description" content="Free web apps to learn to read Thai, hear Thai prices and bargain politely — no install, no signup. Plus a printable Thai survival workbook. Built by Forma Corporation.">
 <meta name="author" content="Forma Corporation">
 <meta name="copyright" content="© Forma Corporation. All rights reserved.">
 <meta name="keywords" content="free web apps, one day one app, free tools, no signup apps, accessible web apps, OneMade, Forma Corporation, learn thai free">
@@ -82,7 +82,9 @@
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "publisher": { "@id": "https://onemade.app/#org" }
-    }
+    },
+    {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I really learn to read Thai for free?","acceptedAnswer":{"@type":"Answer","text":"Yes. SIANG teaches all 44 consonants, the vowels and the five tones with audio, in your browser. No account and no payment are needed."}},{"@type":"Question","name":"How do I understand prices at a Thai market?","acceptedAnswer":{"@type":"Answer","text":"Open Baht Buddy, type any amount and it reads the price aloud in Thai. It also gives polite bargaining lines you can say."}},{"@type":"Question","name":"Do the apps work on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every OneMade app runs in a phone, tablet or computer browser with nothing to install."}},{"@type":"Question","name":"Is there something I can print and carry?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Read, Speak & Pay in Thai workbook is a 9-page printable PDF with the alphabet, tone rules, numbers, prices and survival phrases."}}]},
+    {"@type":"Product","name":"Read, Speak & Pay in Thai — Printable Survival Workbook","description":"9-page printable PDF: Thai alphabet, tone rules, numbers, prices and survival phrases.","brand":{"@type":"Brand","name":"OneMade"},"offers":{"@type":"Offer","price":"4.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://weerapong7.gumroad.com/l/tidzpk"}}
   ]
 }
 </script>
@@ -401,6 +403,22 @@ footer{border-top:1px solid var(--line);padding:3.2rem 0 2.6rem;font-size:.92rem
   section{padding:4rem 0}
   .hero{min-height:78svh;padding-top:5rem}
 }
+
+/* ═══ Workbook + FAQ ═══ */
+.workbook{padding:5rem 0;border-top:1px solid var(--line)}
+.wb-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:3rem;align-items:center}
+.workbook h2{margin:.4rem 0 .8rem}
+.workbook .lede{color:var(--muted);max-width:56ch;margin-bottom:1.6rem}
+.wb-list{list-style:none;margin:0;padding:1.6rem;border:1px solid var(--line);border-radius:14px;background:var(--ink-2)}
+.wb-list li{padding:.55rem 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.wb-list li:last-child{border-bottom:0}
+.wb-list b{color:var(--gold);font-size:1.25em;margin-right:.35rem}
+.faq{padding:4.5rem 0;border-top:1px solid var(--line)}
+.faq h2{margin-bottom:1.4rem}
+.faq-item{border-bottom:1px solid var(--line);padding:1rem 0}
+.faq-item summary{cursor:pointer;font-weight:600;list-style-position:outside}
+.faq-item p{color:var(--muted);margin:.6rem 0 0;max-width:68ch}
+@media (max-width:760px){.wb-grid{grid-template-columns:1fr;gap:1.6rem}}
 </style>
 <script>
 /* Theme boot — runs before paint. Preference lives ONLY on this device (localStorage). */
@@ -452,7 +470,7 @@ footer{border-top:1px solid var(--line);padding:3.2rem 0 2.6rem;font-size:.92rem
       <a class="btn btn-primary" id="cta" href="https://siangthai.onemade.app/">Try today's app — SIANG ›</a>
       <a class="btn btn-ghost" href="#manifesto">Why we do this</a>
     </div>
-    <p class="hero-count"><b>1</b> app shipped · Day <b>1</b> of ∞</p>
+    <p class="hero-count"><b>2</b> apps shipped · more on the way</p>
   </div>
 </header>
 
@@ -505,6 +523,35 @@ footer{border-top:1px solid var(--line);padding:3.2rem 0 2.6rem;font-size:.92rem
       </article>
 
     </div>
+  </div>
+</section>
+
+
+<!-- ═══ WORKBOOK (paid companion) ═══ -->
+<section id="workbook" class="workbook" aria-labelledby="wb-h">
+  <div class="wrap wb-grid">
+    <div class="reveal">
+      <p class="eyebrow">Printable companion · PDF</p>
+      <h2 id="wb-h">Read, Speak &amp; Pay in Thai</h2>
+      <p class="lede">The apps teach your ear. This 9-page workbook sits in your bag: all 44 consonants by class, 24 core vowels, the tone rules on one page, Thai digits, how to say a price, 11 bargaining lines and 27 survival phrases.</p>
+      <a class="btn btn-primary" href="https://weerapong7.gumroad.com/l/tidzpk" rel="noopener">Get the workbook — US$4.99 ›</a>
+      <p class="privacy-note">Instant PDF download via Gumroad · supports free OneMade apps</p>
+    </div>
+    <ul class="wb-list reveal" aria-label="What is inside">
+      <li><b>44</b> consonants, grouped by class</li>
+      <li><b>24</b> vowel forms</li>
+      <li><b>5</b> tones in one table</li>
+      <li><b>38</b> shopping &amp; survival phrases</li>
+      <li><b>7</b> days of practice, step by step</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section id="faq" class="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <h2 id="faq-h" class="reveal">Questions</h2>
+    <details class="faq-item reveal"><summary>Can I really learn to read Thai for free?</summary><p>Yes. SIANG teaches all 44 consonants, the vowels and the five tones with audio, in your browser. No account and no payment are needed.</p></details><details class="faq-item reveal"><summary>How do I understand prices at a Thai market?</summary><p>Open Baht Buddy, type any amount and it reads the price aloud in Thai. It also gives polite bargaining lines you can say.</p></details><details class="faq-item reveal"><summary>Do the apps work on my phone?</summary><p>Yes. Every OneMade app runs in a phone, tablet or computer browser with nothing to install.</p></details><details class="faq-item reveal"><summary>Is there something I can print and carry?</summary><p>Yes. The Read, Speak &amp; Pay in Thai workbook is a 9-page printable PDF with the alphabet, tone rules, numbers, prices and survival phrases.</p></details>
   </div>
 </section>
 
